@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sayang ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: white;
+    overflow-x: hidden;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    padding: 25px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 360px;
+    text-align: center;
+    box-shadow: 
+        0 0 20px rgba(255, 182, 193, 0.8),
+        0 0 40px rgba(255, 105, 180, 0.5);
+    margin: 20px;
+}
+
+/* AMPLOP */
+.envelope {
+    width: 120px;
+    height: 80px;
+    background: #ff4b5c;
+    margin: 20px auto;
+    position: relative;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.envelope:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 60px solid transparent;
+    border-right: 60px solid transparent;
+    border-bottom: 40px solid #ff6b81;
+    transition: transform 0.8s;
+    transform-origin: top;
+}
+
+.envelope.open:before {
+    transform: rotateX(180deg);
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    background: #ff4b5c;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.letter {
+    display: none;
+    margin-top: 15px;
+    animation: fadeIn 1.5s forwards;
+}
+
+.photo {
+    display: none;
+    margin-top: 15px;
+    animation: zoomIn 2s forwards;
+}
+
+.photo img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.8);
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes zoomIn {
+    from {opacity: 0; transform: scale(0.7);}
+    to {opacity: 1; transform: scale(1);}
+}
+
+.confetti, .heart {
+    position: fixed;
+    top: -10px;
+    font-size: 18px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>💌 Klik Amplopnya Sayang 💖</h2>
+
+    <div class="envelope" id="envelope" onclick="openEnvelope()"></div>
+
+    <div class="letter" id="letterBox">
+        <h3>🎉 Happy Birthday 🎂</h3>
+        <p>
+        Selamat ulang tahun cintaku 🤍  
+        Semoga panjang umur, sehat selalu, dan semua impianmu tercapai.
+        </p>
+
+        <p>
+        Terima kasih sudah jadi laki-laki yang sabar, perhatian,
+        dan selalu ada untukku.
+        </p>
+
+        <p>
+        Aku bangga punya kamu dan aku sayang kamu selamanya ❤️✨
+        </p>
+
+        <button onclick="showPhoto()">Lihat Foto Kita 💖</button>
+    </div>
+
+    <div class="photo" id="photoBox">
+        <img src="foto.jpeg" alt="Foto Kita">
+        <p>Kita selamanya ya 💕</p>
+    </div>
+</div>
+
+<script>
+function openEnvelope() {
+    let envelope = document.getElementById("envelope");
+    envelope.classList.add("open");
+
+    setTimeout(() => {
+        document.getElementById("letterBox").style.display = "block";
+        startEffect();
+    }, 800);
+}
+
+function showPhoto() {
+    document.getElementById("photoBox").style.display = "block";
+    startEffect();
+}
+
+function startEffect() {
+    for (let i = 0; i < 40; i++) {
+        let element = document.createElement("div");
+        element.classList.add(Math.random() > 0.5 ? "confetti" : "heart");
+        element.innerHTML = Math.random() > 0.5 ? "🎉" : "💖";
+        element.style.left = Math.random() * 100 + "vw";
+        element.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(element);
+
+        setTimeout(() => element.remove(), 5000);
+    }
+}
+</script>
+
+</body>
+</html>
